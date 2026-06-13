@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniRoom - 대학생 맞춤 자취방 양도 및 거래</title>
+  <meta name="description" content="학기 전환기 대학생들을 위한 안전하고 빠른 자취방 단기 양도 및 방 빼기 거래 플랫폼">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       Header & Navigation
+       ========================================== -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo-area" id="logo-btn">
+        <div class="logo-icon">
+          <i data-lucide="home"></i>
+        </div>
+        <span>UniRoom</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav id="main-nav" style="display: none;">
+        <a href="#" class="nav-link active" id="nav-dashboard">
+          <i data-lucide="search"></i>자취방 찾기
+        </a>
+        <a href="#" class="nav-link" id="nav-chat">
+          <i data-lucide="message-square"></i>채팅
+          <span id="global-unread-badge" style="display:none; background: var(--primary-color); color: white; border-radius: 50%; width: 16px; height: 16px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: bold;"></span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Switch User Simulator (Crucial for Chat Testing) -->
+        <div class="user-selector-container" id="user-simulator-wrap" style="display: none;">
+          <span class="user-selector-label"><i data-lucide="users" style="width:14px;height:14px;display:inline;vertical-align:middle;"></i> 테스트계정:</span>
+          <select id="simulated-user-select" class="user-selector">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <!-- Light/Dark Theme Toggle -->
+        <button id="theme-toggle" class="btn-theme" title="다크/라이트 모드 토글">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+
+        <!-- Profile / Auth Info -->
+        <div id="user-profile-header" style="display: none; align-items: center; gap: 0.75rem;">
+          <span id="header-user-name" style="font-weight: 600; font-size: 0.9rem;"></span>
+          <button id="logout-btn" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">로그아웃</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       Main Contents Area
+       ========================================== -->
+  <main>
+
+    <!-- 1. Auth View (Login / Register) -->
+    <section id="view-auth" class="view-section active">
+      <div class="auth-wrapper">
+        <div class="auth-header">
+          <h1 class="auth-title">대학생 자취방 거래는, <span class="text-primary">UniRoom</span></h1>
+          <p class="auth-subtitle">안전하고 편리하게 자취방 양도 및 거래를 시작해보세요.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login">로그인</button>
+          <button class="auth-tab" id="tab-register">회원가입</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login">
+          <div class="form-group">
+            <label class="form-label" for="login-nickname">닉네임</label>
+            <div class="input-wrapper">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="login-nickname" class="form-input" placeholder="닉네임을 입력하세요" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">비밀번호</label>
+            <div class="input-wrapper">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="login-password" class="form-input" placeholder="비밀번호를 입력하세요" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">
+            로그인 <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Register Form (Hidden initially) -->
+        <form id="form-register" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="reg-nickname">닉네임</label>
+            <div class="input-wrapper">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="reg-nickname" class="form-input" placeholder="닉네임을 입력하세요" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">비밀번호</label>
+            <div class="input-wrapper">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="reg-password" class="form-input" placeholder="비밀번호를 입력하세요" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-university">대학교</label>
+            <div class="input-wrapper">
+              <i data-lucide="graduation-cap" class="input-icon"></i>
+              <select id="reg-university" class="form-input" style="padding-right: 1rem; cursor: pointer;" required>
+                <option value="고려대학교" selected>고려대학교</option>
+                <option value="서울대학교">서울대학교</option>
+                <option value="연세대학교">연세대학교</option>
+                <option value="한양대학교">한양대학교</option>
+                <option value="기타">기타 대학교</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">
+            가입하고 인증하기 <i data-lucide="shield-check"></i>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          고려대학교 심리학과 2026340011 이승준 과제 제출용 프로토타입
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. School Verification View -->
+    <section id="view-verify" class="view-section">
+      <div class="verification-card">
+        <h2 class="auth-title" style="margin-bottom: 0.5rem;"><i data-lucide="shield-check" class="text-primary" style="vertical-align: middle;"></i> 학생 인증 진행</h2>
+        <p class="auth-subtitle">안전한 대학생 커뮤니티 유지를 위해 학생증이나 대학 합격증을 통한 본인 인증이 필요합니다.</p>
+        
+        <div class="form-group mt-lg">
+          <label class="form-label">소속 대학교</label>
+          <input type="text" id="verify-univ-display" class="form-input form-input-noicon" style="font-weight:600;" readonly>
+        </div>
+
+        <div class="upload-zone" id="upload-zone">
+          <i data-lucide="cloud-upload" class="upload-icon"></i>
+          <p class="upload-text">학생증 또는 합격증 이미지를 여기에 올려주세요</p>
+          <p class="upload-hint">클릭하여 파일 선택 가능 (PNG, JPG, PDF 지원)</p>
+          <input type="file" id="verify-file-input" style="display: none;" accept="image/*">
+          <p id="selected-file-name"></p>
+        </div>
+
+        <button id="btn-verify-submit" class="btn btn-primary w-full" disabled>
+          인증 요청 제출하기
+        </button>
+
+        <!-- Verification progress simulation -->
+        <div class="verification-progress-container" id="verify-progress-block">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="verify-bar-fill"></div>
+          </div>
+          <p class="progress-status-text" id="verify-status-text">서류 업로드 중...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dashboard / Post Listings View -->
+    <section id="view-dashboard" class="view-section">
+      <div class="dashboard-grid">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; display:flex; align-items:center; gap:0.5rem;">
+            <i data-lucide="sliders-horizontal" style="color:var(--primary-color);"></i> 상세 필터
+          </h3>
+
+          <!-- Room Type Filter -->
+          <div class="filter-section">
+            <h4 class="filter-title"><i data-lucide="home" style="width:16px;height:16px;"></i> 방 종류</h4>
+            <div class="filter-options">
+              <label class="checkbox-label">
+                <input type="checkbox" name="roomType" value="원룸" checked> 원룸
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="roomType" value="투룸/쓰리룸" checked> 투룸/쓰리룸
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="roomType" value="오피스텔" checked> 오피스텔
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="roomType" value="셰어하우스/기타" checked> 셰어하우스/기타
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-section">
+            <h4 class="filter-title"><i data-lucide="coins" style="width:16px;height:16px;"></i> 가격 범위</h4>
+            <div>
+              <label class="form-label" style="font-size: 0.8rem; color: var(--text-muted);">보증금 (만원 이하)</label>
+              <div class="price-range-inputs">
+                <input type="number" id="filter-deposit-max" class="price-input" value="2000" min="0" step="50">
+                <span>만원 이하</span>
+              </div>
+            </div>
+            <div style="margin-top: 0.8rem;">
+              <label class="form-label" style="font-size: 0.8rem; color: var(--text-muted);">월세 (만원 이하)</label>
+              <div class="price-range-inputs">
+                <input type="number" id="filter-rent-max" class="price-input" value="120" min="0" step="5">
+                <span>만원 이하</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options Filter -->
+          <div class="filter-section">
+            <h4 class="filter-title"><i data-lucide="check-square" style="width:16px;height:16px;"></i> 옵션 선택</h4>
+            <div class="filter-options">
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="에어컨"> 에어컨</label>
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="세탁기"> 세탁기</label>
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="냉장고"> 냉장고</label>
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="침대"> 침대</label>
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="책상"> 책상</label>
+              <label class="checkbox-label"><input type="checkbox" name="optionFilter" value="전자레인지"> 전자레인지</label>
+            </div>
+          </div>
+          
+          <button id="btn-reset-filters" class="btn btn-outline w-full" style="margin-top: 1rem; padding: 0.6rem;">필터 초기화</button>
+        </aside>
+
+        <!-- Main Contents Area -->
+        <div class="content-area">
+          <div class="search-sort-bar">
+            <div class="search-box">
+              <i data-lucide="search" class="search-icon-dashboard"></i>
+              <input type="text" id="dashboard-search-input" class="search-input" placeholder="키워드(예: 정문, 개운사, 고대역)로 방 검색...">
+            </div>
+            
+            <select id="dashboard-sort-select" class="sort-select">
+              <option value="latest">최신 등록순</option>
+              <option value="price-low">보증금 낮은순</option>
+              <option value="rent-low">월세 낮은순</option>
+            </select>
+          </div>
+
+          <!-- Room Cards Grid -->
+          <div class="posts-grid" id="posts-grid">
+            <!-- JavaScript dynamically renders card items here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Action Button for Registering Room -->
+      <button class="btn-register-floating" id="btn-go-register">
+        <i data-lucide="plus"></i> 내 방 등록하기
+      </button>
+    </section>
+
+    <!-- 4. Post Detail View -->
+    <section id="view-detail" class="view-section">
+      <button class="btn btn-outline mb-sm" id="btn-back-to-dashboard">
+        <i data-lucide="arrow-left"></i> 목록으로 돌아가기
+      </button>
+      
+      <div class="detail-container">
+        <!-- Main Info -->
+        <div class="detail-main">
+          <!-- Room Images Slider -->
+          <div class="slider-container">
+            <div class="slider-wrapper" id="detail-slider-wrapper">
+              <!-- Rendered via JS -->
+            </div>
+            <button class="slider-btn slider-btn-prev" id="btn-slider-prev"><i data-lucide="chevron-left"></i></button>
+            <button class="slider-btn slider-btn-next" id="btn-slider-next"><i data-lucide="chevron-right"></i></button>
+          </div>
+
+          <div class="detail-body">
+            <div class="detail-header-block">
+              <div class="detail-tags">
+                <span class="detail-tag" id="detail-tag-room-type">원룸</span>
+                <span class="detail-tag" id="detail-tag-deal-type">단기 양도</span>
+              </div>
+              <h1 class="detail-title" id="detail-title">안암역 도보 3분 거리 남향 원룸 단기 양도합니다.</h1>
+              <div class="detail-price" id="detail-price">보증금 500 / 월세 45</div>
+            </div>
+
+            <!-- Core Specs Grid -->
+            <div class="detail-meta-grid">
+              <div class="detail-meta-card">
+                <p class="detail-meta-label">위치</p>
+                <p class="detail-meta-val" id="detail-meta-loc">성북구 안암동</p>
+              </div>
+              <div class="detail-meta-card">
+                <p class="detail-meta-label">양도 가능 기간</p>
+                <p class="detail-meta-val" id="detail-meta-period">7/1 ~ 8/31</p>
+              </div>
+              <div class="detail-meta-card">
+                <p class="detail-meta-label">방 면적</p>
+                <p class="detail-meta-val" id="detail-meta-area">18㎡ (약 5.5평)</p>
+              </div>
+            </div>
+
+            <!-- Options Section -->
+            <div class="detail-section">
+              <h3 class="detail-section-title">자취방 기본 옵션</h3>
+              <div class="card-options" id="detail-options-box" style="border-top:none; padding-top:0;">
+                <!-- Dynamically filled with options -->
+              </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="detail-section">
+              <h3 class="detail-section-title">상세 정보</h3>
+              <p class="detail-desc" id="detail-description">
+                정문 근처에 있는 아주 아늑한 남향 원룸입니다.
+                방학 동안 본가에 가게 되어 급하게 단기로 양도 구합니다.
+                침대, 세탁기, 에어컨 등 가전 가구 전부 기본 옵션으로 구비되어 있어 바로 오셔서 생활하실 수 있습니다.
+                인터넷 요금은 월세에 포함되어 있습니다. 궁금한 점은 언제든 편하게 채팅주세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar / Contact Action -->
+        <aside class="detail-sidebar">
+          <div class="profile-card">
+            <div class="profile-avatar" id="detail-owner-avatar">이</div>
+            <div class="profile-info">
+              <div class="profile-name">
+                <span id="detail-owner-name">이승준</span>
+                <span class="badge-verified"><i data-lucide="shield-check" style="width:10px;height:10px;display:inline;"></i> 인증됨</span>
+              </div>
+              <div class="profile-univ" id="detail-owner-univ">고려대학교 심리학과</div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem;">
+            <div class="sidebar-info-row">
+              <span>거래 상태</span>
+              <span class="sidebar-info-val text-primary" style="font-weight: 700;">거래 가능</span>
+            </div>
+            <div class="sidebar-info-row">
+              <span>학번/학생인증</span>
+              <span class="sidebar-info-val" style="color: var(--success-color);">완료</span>
+            </div>
+            <div class="sidebar-info-row" style="margin-bottom:0;">
+              <span>조회수</span>
+              <span class="sidebar-info-val" id="detail-views">42회</span>
+            </div>
+          </div>
+
+          <!-- Start Chatting Button -->
+          <button class="btn btn-primary btn-sidebar-chat" id="btn-detail-chat">
+            <i data-lucide="message-square"></i> 이 방에 대해 채팅하기
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Post Registration View -->
+    <section id="view-register" class="view-section">
+      <div class="register-container">
+        <div class="register-title-area">
+          <h2 class="register-title"><i data-lucide="edit-3" class="text-primary" style="vertical-align: middle;"></i> 자취방 양도 게시글 작성</h2>
+          <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.25rem;">양도할 방의 정보를 정확하게 입력해 주세요.</p>
+        </div>
+
+        <form id="form-register-room">
+          <div class="form-group">
+            <label class="form-label" for="reg-room-title">게시글 제목</label>
+            <input type="text" id="reg-room-title" class="form-input form-input-noicon" placeholder="예: 안암역 정문 앞 햇살 잘 드는 남향 원룸 양도" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-room-type">방 종류</label>
+              <select id="reg-room-type" class="form-select" required>
+                <option value="원룸">원룸</option>
+                <option value="투룸/쓰리룸">투룸/쓰리룸</option>
+                <option value="오피스텔">오피스텔</option>
+                <option value="셰어하우스/기타">셰어하우스/기타</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-room-deal">양도 유형</label>
+              <select id="reg-room-deal" class="form-select" required>
+                <option value="단기 양도">단기 양도 (사설 계약)</option>
+                <option value="전대차">전대차 계약 (임대인 동의)</option>
+                <option value="방 완전히 빼기">중도 퇴거 (신규 임차인 구함)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-room-deposit">보증금 (만원)</label>
+              <input type="number" id="reg-room-deposit" class="form-input form-input-noicon" placeholder="보증금을 입력하세요" min="0" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-room-rent">월세 (만원)</label>
+              <input type="number" id="reg-room-rent" class="form-input form-input-noicon" placeholder="월세를 입력하세요" min="0" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-room-loc">위치/상세주소</label>
+              <input type="text" id="reg-room-loc" class="form-input form-input-noicon" placeholder="예: 성북구 안암역 도보 5분 거리" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-room-period">양도 가능 기간</label>
+              <input type="text" id="reg-room-period" class="form-input form-input-noicon" placeholder="예: 7/1 ~ 8/28 (기간 조율 가능)" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-room-area">방 면적 (㎡ 또는 평)</label>
+              <input type="text" id="reg-room-area" class="form-input form-input-noicon" placeholder="예: 18㎡ (약 5.5평)" required>
+            </div>
+            <div class="form-group">
+              <!-- Space Placeholder -->
+            </div>
+          </div>
+
+          <!-- Room Image File Uploader -->
+          <div class="form-group">
+            <label class="form-label">방 사진 등록 (최소 1장 필수)</label>
+            <div class="upload-zone" id="room-upload-zone" style="padding: 2rem 1.5rem; margin: 0.5rem 0;">
+              <i data-lucide="image" class="upload-icon" style="width:36px;height:36px;margin-bottom:0.5rem;"></i>
+              <p class="upload-text" style="font-size:0.9rem;">이미지를 드래그하거나 여기를 클릭하세요</p>
+              <input type="file" id="room-files-input" style="display: none;" accept="image/*" multiple>
+            </div>
+            <div class="image-preview-grid" id="reg-image-previews">
+              <!-- Dynamically populated previews with base64 -->
+            </div>
+          </div>
+
+          <!-- Checklist Options -->
+          <div class="form-group">
+            <label class="form-label">포함 옵션 (체크)</label>
+            <div class="options-checklist-grid">
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="에어컨"> 에어컨</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="세탁기"> 세탁기</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="냉장고"> 냉장고</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="침대"> 침대</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="책상"> 책상</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="전자레인지"> 전자레인지</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="인터넷"> 인터넷</label>
+              <label class="checkbox-label"><input type="checkbox" name="roomOption" value="엘리베이터"> 엘리베이터</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-room-desc">자취방 상세 내용</label>
+            <textarea id="reg-room-desc" class="form-textarea" placeholder="방의 장점, 주변 편의시설, 관리비 정보, 공과금 납부 방식 등을 상세히 적어주시면 거래가 더 빨리 성사됩니다." required></textarea>
+          </div>
+
+          <div class="register-actions">
+            <button type="button" class="btn btn-secondary" id="btn-cancel-register">취소</button>
+            <button type="submit" class="btn btn-primary" style="flex:2;">게시글 등록 완료</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. Real-time Chatting View -->
+    <section id="view-chat" class="view-section">
+      <div class="chat-container" id="chat-container-layout">
+        <!-- Left Sidebar: Chat list -->
+        <div class="chat-sidebar-area">
+          <div class="chat-sidebar-header">
+            채팅 목록
+          </div>
+          <div class="chat-room-list" id="chat-room-list">
+            <!-- Dynamically populated chat room lists -->
+          </div>
+        </div>
+
+        <!-- Right Main: Conversation window -->
+        <div class="chat-main-area" id="chat-main-area">
+          <!-- Active Chat Screen (Visible when room active) -->
+          <div id="chat-room-active" style="display: none; flex-direction: column; height: 100%;">
+            <div class="chat-room-header">
+              <div class="chat-header-info">
+                <button class="btn-chat-back" id="btn-chat-close-mobile"><i data-lucide="arrow-left"></i></button>
+                <div class="chat-header-names">
+                  <span class="chat-header-title" id="chat-opponent-name">상대방 닉네임</span>
+                  <span class="chat-header-subtitle" id="chat-opponent-univ">고려대학교 심리학과</span>
+                </div>
+              </div>
+              
+              <!-- Mini deal info card -->
+              <div class="chat-room-deal-card" id="chat-mini-deal-card">
+                <img src="" class="chat-deal-thumb" id="chat-deal-img" alt="방 썸네일">
+                <div class="chat-deal-info">
+                  <span class="chat-deal-title" id="chat-deal-title">자취방 제목</span>
+                  <span class="chat-deal-price" id="chat-deal-price">보증금 500/40</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Message bubble container -->
+            <div class="chat-messages-area" id="chat-messages-area">
+              <!-- Dynamically populated message bubbles -->
+            </div>
+
+            <!-- Attachment preview (hidden until image attached) -->
+            <div class="chat-attach-preview" id="chat-image-preview-block">
+              <img src="" class="chat-attach-img" id="chat-attached-preview-img">
+              <span id="chat-attached-preview-filename">image.png</span>
+              <button style="color:var(--error-color); margin-left:auto;" id="btn-chat-attached-remove"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+            </div>
+
+            <!-- Message Input area -->
+            <div class="chat-input-area">
+              <div class="chat-input-row">
+                <label for="chat-image-attach" class="chat-btn-attach">
+                  <i data-lucide="image"></i>
+                </label>
+                <input type="file" id="chat-image-attach" style="display: none;" accept="image/*">
+                
+                <input type="text" id="chat-input-message" class="chat-input-field" placeholder="개인정보 노출 없이 안전하게 메시지를 보내세요...">
+                
+                <button class="chat-btn-send" id="btn-chat-send">
+                  <i data-lucide="send" style="width:16px;height:16px;color:white;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty Screen (Visible when no room is selected) -->
+          <div class="chat-no-active" id="chat-room-empty">
+            <i data-lucide="message-square" class="chat-no-active-icon"></i>
+            <h3>UniRoom 안심 안전 채팅</h3>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; text-align:center;">
+              연락처 공개 없이 양도인과 안전하게 대화할 수 있습니다.<br>
+              자취방 카드 혹은 채팅 목록에서 대화를 시작해 보세요.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       Image Zoom Modal
+       ========================================== -->
+  <div class="zoom-modal" id="zoom-modal">
+    <div class="zoom-close" id="btn-zoom-close"><i data-lucide="x"></i></div>
+    <img src="" class="zoom-img" id="zoom-modal-img" alt="Zoomed image">
+  </div>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Application JS -->
+  <script src="app.js"></script>
+</body>
+</html>
